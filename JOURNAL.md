@@ -3,7 +3,7 @@ title: "Phone Locker"
 github: "https://github.com/nbbbbbbbnbnbn/Phone-Locker"
 description: "A locked box which you put your phone in, set a timer, and your phone will be locked in their until the timer goes off. And it is to make people doomscroll less on social media."
 created_at: "2026-12-15"
-total_time: "2h 18m"
+total_time: "3h 54m"
 ---
 
 # December 15, 2026: getting started on learning hardware stuff
@@ -65,3 +65,88 @@ void loop() {
 ![](https://fabricate.hackclub-assets.com/71f5911e930e271b4365c4819680a3c6ec578ac17a503d3361b08cd8684d83b8/image-png/Screenshot%202026-12-15%20at%207.57.16%E2%80%AFPM.png)
 
 **Total time spent: 1h 18m**
+
+# December 16, 2026: Finished a very basic prototype :DDDDDDDDDDDDDDD
+<!-- fabricate:entry 6490 -->
+
+I learnt about how to make the motor go reverse, how to use a motor driver and was able to get a very basic and bare prototype online working 
+
+and this is the code
+// Blink the LED built into your board (LED_BUILTIN is pin 2 on an ESP32).
+const int Button = 2;
+const int Motor_IN = 9;
+const int Motor_OUT = 10;
+unsigned long lock_time = 10000;
+
+unsigned long lock_start = 0;
+bool lock_started = false;
+
+unsigned long motor_start = 0;
+unsigned long motor_lock_time = 5000;
+
+bool lock_cycle_done = true;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(Button, INPUT_PULLUP);
+  pinMode(Motor_IN, OUTPUT);
+  pinMode(Motor_OUT, OUTPUT);
+  Serial.println("IN   OUT");
+}
+
+void loop() {
+  static bool was_down = false;
+  static bool in_is_on = digitalRead(Motor_IN) == HIGH;
+  static bool out_is_on = digitalRead(Motor_OUT) == HIGH;
+  bool button_down = digitalRead(Button) == LOW;
+  
+  // Button Down, lock start, locked
+  if (!was_down && button_down && !lock_started && lock_cycle_done) {
+    lock_cycle_done = false;
+    in_is_on = true;
+    digitalWrite(Motor_IN, HIGH);
+    lock_started = true;
+    lock_start = millis();
+    motor_start = millis();
+  }
+  
+  // Detecting whether or not the locking time is up or not
+  if (millis() - lock_start >= lock_time && lock_started) {
+    motor_start = millis();
+    out_is_on = true;
+    digitalWrite(Motor_OUT, HIGH);
+    lock_started = false;
+  }
+  
+  was_down = button_down;
+  
+  // Detect whether the motor is done locking the thing or not
+  if (millis() - motor_start >= motor_lock_time) {
+    digitalWrite(Motor_IN, LOW);
+    digitalWrite(Motor_OUT, LOW);
+
+    if (out_is_on) {
+      lock_cycle_done = true;
+    }
+
+    in_is_on = false;
+    out_is_on = false;
+  }
+  
+  // Easier visualization of the modes
+  if (in_is_on && !out_is_on){
+    Serial.println("(1, 0)");
+  }else if (!in_is_on && out_is_on){
+    Serial.println("(0, 1)");
+  }else {
+    Serial.println("(0, 0)");
+  }
+  
+  
+  
+  delay(50);
+}
+
+![](https://fabricate.hackclub-assets.com/ff1ae2cb4c5557a975ecc66493edd5e3b83bd3e2e91b01185e24d9293e9b78e2/image-png/Screenshot%202026-12-16%20at%209.21.37%E2%80%AFPM.png)
+
+**Total time spent: 1h 36m**
