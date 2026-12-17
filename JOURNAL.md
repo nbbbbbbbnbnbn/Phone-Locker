@@ -3,7 +3,7 @@ title: "Phone Locker"
 github: "https://github.com/nbbbbbbbnbnbn/Phone-Locker"
 description: "A locked box which you put your phone in, set a timer, and your phone will be locked in their until the timer goes off. And it is to make people doomscroll less on social media."
 created_at: "2026-12-15"
-total_time: "3h 54m"
+total_time: "4h 12m"
 ---
 
 # December 15, 2026: getting started on learning hardware stuff
@@ -150,3 +150,12 @@ void loop() {
 ![](https://fabricate.hackclub-assets.com/ff1ae2cb4c5557a975ecc66493edd5e3b83bd3e2e91b01185e24d9293e9b78e2/image-png/Screenshot%202026-12-16%20at%209.21.37%E2%80%AFPM.png)
 
 **Total time spent: 1h 36m**
+
+# December 17, 2026: Got some components
+<!-- fabricate:entry 6655 -->
+
+I was able to get my hands on the arduino r4 starter kit which had basic components i needed for my project like the arduino uno board, wires, a motor, a motor driver, buttons, etc.
+
+![](https://fabricate.hackclub-assets.com/c5aa0f8a561a563120b6b58ee3ca488ebda29705246893a216ef3c084602ea5f/image-png/IMG_6309.png)
+
+**Total time spent: 18m**
