@@ -3,7 +3,7 @@ title: "Phone Locker"
 github: "https://github.com/nbbbbbbbnbnbn/Phone-Locker"
 description: "A locked box which you put your phone in, set a timer, and your phone will be locked in their until the timer goes off. And it is to make people doomscroll less on social media."
 created_at: "2026-12-15"
-total_time: "4h 36m"
+total_time: "7h 12m"
 ---
 
 # December 15, 2026: getting started on learning hardware stuff
@@ -168,3 +168,12 @@ Since some of the components I got in real life is different from the components
 ![](https://fabricate.hackclub-assets.com/e56d880e92fb07e4298c6d5cb78854d5561b8a6caa83c6ea30f04346fa6dea69/image-png/Screenshot%202026-12-18%20at%207.26.59%E2%80%AFPM.png)
 
 **Total time spent: 24m**
+
+# December 19, 2026: Made very basic prototype in real life
+<!-- fabricate:entry 6870 -->
+
+Although I don't have the battery, the case, and the 3d printed parts yet, I made a very basic prototype of the inside circuit of what my final hardware project will have. And it was able to work.
+
+![](https://fabricate.hackclub-assets.com/e31aacfb1d2f6090bc1b5262639376a566f659a1f4840c84c6b8d8495d155bd8/video-quicktime/IMG_6314.mov)
+
+**Total time spent: 2h 36m**
